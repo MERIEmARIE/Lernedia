@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "508926074581",
+    "project_id": "lernedia",
+    "storage_bucket": "lernedia.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:508926074581:android:b545c019b84dd646760c5c",
+        "android_client_info": {
+          "package_name": "com.example.lernedia_mobile_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDBVTpBQhY8Ttc8KcF2-FuCqLBz3nrQVY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

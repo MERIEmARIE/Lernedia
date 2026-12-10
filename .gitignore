@@ -1,0 +1,33 @@
+# Python
+**/__pycache__/
+*.py[cod]
+**/.venv/
+**/venv/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Django databases and local data
+**/db.sqlite3
+**/db.sqlite3-*
+**/db.sqlite3.backup
+**/media/
+**/staticfiles/
+*.log
+
+# Flutter and Dart
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.packages
+**/build/
+**/coverage/
+
+# IDE and OS
+**/.idea/
+**/.DS_Store
+*.swp
+*.bak

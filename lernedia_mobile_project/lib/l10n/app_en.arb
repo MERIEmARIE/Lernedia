@@ -1,0 +1,225 @@
+{
+  "@@locale": "en",
+  "appName": "Lernedia",
+  "welcome": "Welcome to Lernedia",
+  "welcomeSubtitle": "Learn something new every day.",
+  "login": "Log in",
+  "register": "Create account",
+  "email": "Email",
+  "password": "Password",
+  "fullName": "Full name",
+  "confirmPassword": "Confirm password",
+  "home": "Home",
+  "library": "Library",
+  "profile": "Profile",
+  "settings": "Settings",
+  "language": "Language",
+  "selectLanguage": "Select your language",
+  "english": "English",
+  "french": "French",
+  "arabic": "Arabic",
+  "logout": "Log out",
+  "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "search": "Search",
+  "articles": "Articles",
+  "savedArticles": "Saved articles",
+  "readingHistory": "Reading history",
+  "topics": "Topics",
+  "learningGoal": "Learning goal",
+  "occupation": "Occupation",
+  "age": "Age",
+  "phoneNumber": "Phone number",
+  "updateProfile": "Update profile",
+  "noSavedArticles": "No saved articles yet.",
+  "loading": "Loading...",
+  "error": "Something went wrong.",
+  "logoutConfirmation": "Are you sure you want to log out?",
+  "languageChanged": "Language updated successfully.",
+  "personalInformation": "PERSONAL INFORMATION",
+  "emailAddress": "Email address",
+  "mainLearningGoal": "Main learning goal",
+  "saveChanges": "Save changes",
+  "dailyLearningReminder": "DAILY LEARNING REMINDER",
+  "dailyReminder": "Daily reminder",
+  "reminderDescription": "Receive a notification to continue learning.",
+  "reminderTime": "Reminder time",
+  "chooseDailyLearningTime": "Choose your daily learning time",
+  "account": "ACCOUNT",
+  "deleteAccount": "Delete account",
+  "deleteAccountDescription": "Permanently deletes your account, saved articles and learning progress.",
+  "deleteAccountConfirmation": "This permanently deletes your account, saved articles, and learning progress.",
+  "delete": "Delete",
+  "reminderSaved": "Reminder settings saved successfully.",
+  "reminderSaveError": "Could not save reminder settings: {error}",
+  "@reminderSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "reminderSyncError": "Could not sync reminder settings: {error}",
+  "@reminderSyncError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "username": "Username",
+  "welcomeEyebrow": "FOLLOW YOUR CURIOSITY",
+  "welcomeHeadline": "A little learning.\nA bigger world.",
+  "welcomeDescription": "Discover a new idea, make it your own, and\ncarry it into your day.",
+  "termsIntro": "By continuing, you agree to our ",
+  "termsPrivacy": "Terms & Privacy Policy.",
+  "loginWelcomeTitle": "Welcome back",
+  "loginHeaderTitle": "Your curiosity\nwas missed.",
+  "loginHeaderSubtitle": "Log in to pick up where you left off.",
+  "loginSavedReads": "Your saved reads and learning streak are waiting.",
+  "createAccountTitle": "Create your account",
+  "registerHeaderTitle": "Make room for\nnew ideas.",
+  "registerHeaderSubtitle": "Your next chapter starts here.",
+  "enterEmail": "Enter your email",
+  "enterPassword": "Enter your password",
+  "enterFullName": "Enter full name",
+  "enterEmailAddress": "Enter email address",
+  "enterNewPassword": "Enter a password",
+  "enterPhoneNumber": "Enter phone number",
+  "phoneSecurityHelper": "Only used to help secure your account.",
+  "forgotPassword": "Forgot password?",
+  "alreadyLearner": "Already a learner? ",
+  "welcomeBackMessage": "Welcome back!",
+  "loginFailed": "Login failed",
+  "registrationFailed": "Registration failed",
+  "strongPassword": "Strong password",
+  "weakPassword": "Weak password",
+  "passwordCharacterCount": "{count} characters · {strength}",
+  "@passwordCharacterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "emailRequired": "Email is required",
+  "validEmailRequired": "Enter a valid email address",
+  "passwordRequired": "Password is required",
+  "passwordMinLength": "Password must be at least {count} characters",
+  "@passwordMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordLowercase": "Must include a lowercase letter",
+  "passwordUppercase": "Must include an uppercase letter",
+  "passwordDigit": "Must include a digit",
+  "passwordSpecial": "Must include a special character",
+  "confirmPasswordRequired": "Please confirm your password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "fullNameRequired": "Full name is required",
+  "nameMinLength": "Name must be at least {count} characters",
+  "@nameMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nameNoNumbers": "Name cannot contain numbers",
+  "nameMustContainLetters": "Name must contain letters",
+  "phoneRequired": "Phone number is required",
+  "phoneFormatInvalid": "Phone must start with + or 0 and contain only digits",
+  "phoneInvalid": "Enter a valid phone number",
+  "phoneDigitLength": "Phone must be {min}–{max} digits",
+  "@phoneDigitLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "yourLearningProfile": "Your learning profile",
+  "onboardingStepOne": "STEP 1 OF 3",
+  "aboutYou": "A little about you,\n{firstName}.",
+  "friend": "friend",
+  "profileIntro": "We'll shape your daily discoveries around your life and what you want to learn.",
+  "selectOccupation": "Select occupation",
+  "enterYourAge": "Enter your age",
+  "validAgeRequired": "Please enter an age between 1 and 120.",
+  "selectGoal": "Select goal",
+  "onboardingInfoTitle": "Small steps. A wider perspective.",
+  "onboardingInfoBody": "A few thoughtful minutes can open up a whole new way of seeing.",
+  "continueLabel": "Continue",
+  "profileDetailsEditable": "You can change these details in your profile.",
+  "invalidAge": "Please enter a valid age.",
+  "profileSaveError": "Could not save your profile.",
+  "occupationProductDesigner": "Product designer",
+  "occupationSoftwareEngineer": "Software Engineer",
+  "occupationStudent": "Student",
+  "occupationTeacher": "Teacher",
+  "occupationHealthcare": "Healthcare",
+  "occupationOther": "Other",
+  "goalBroadenPerspective": "Broaden my perspective",
+  "goalAdvanceCareer": "Advance my career",
+  "goalNewSkill": "Learn a new skill",
+  "goalForFun": "Just for fun",
+  "editInterests": "Edit your interests",
+  "yourInterests": "Your interests",
+  "onboardingStepTwo": "STEP 2 OF 3",
+  "topicsHeadline": "What draws\nyou in?",
+  "topicsDescription": "Choose the topics you're curious about. We'll leave a little room for serendipity.",
+  "topicSelectedSingular": "1 topic selected",
+  "topicSelectedPlural": "{count} topics selected",
+  "topicLimitReached": "You can only choose up to 3 topics.",
+  "topicsLoadError": "Could not load your saved interests. Please check your connection.",
+  "topicsSaveError": "Could not save your interests: {error}",
+  "saveTopics": "Save topics",
+  "continueWithTopics": "Continue with {count} topics",
+  "continueWithOneTopic": "Continue with 1 topic",
+  "interestsEditable": "Your interests can evolve. Edit them anytime.",
+  "topicAI": "AI",
+  "topicScience": "Science",
+  "topicPsychology": "Psychology",
+  "topicHealth": "Health",
+  "topicHistory": "History",
+  "topicBusiness": "Business",
+  "topicPhilosophy": "Philosophy",
+  "@aboutYou": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "@topicSelectedPlural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@topicsSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@continueWithTopics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

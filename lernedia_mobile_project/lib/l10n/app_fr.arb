@@ -1,0 +1,225 @@
+{
+  "@@locale": "fr",
+  "appName": "Lernedia",
+  "welcome": "Bienvenue sur Lernedia",
+  "welcomeSubtitle": "Apprenez quelque chose de nouveau chaque jour.",
+  "login": "Se connecter",
+  "register": "Créer un compte",
+  "email": "Adresse e-mail",
+  "password": "Mot de passe",
+  "fullName": "Nom complet",
+  "confirmPassword": "Confirmer le mot de passe",
+  "home": "Accueil",
+  "library": "Bibliothèque",
+  "profile": "Profil",
+  "settings": "Paramètres",
+  "language": "Langue",
+  "selectLanguage": "Choisissez votre langue",
+  "english": "Anglais",
+  "french": "Français",
+  "arabic": "Arabe",
+  "logout": "Se déconnecter",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "edit": "Modifier",
+  "search": "Rechercher",
+  "articles": "Articles",
+  "savedArticles": "Articles enregistrés",
+  "readingHistory": "Historique de lecture",
+  "topics": "Thèmes",
+  "learningGoal": "Objectif d'apprentissage",
+  "occupation": "Profession",
+  "age": "Âge",
+  "phoneNumber": "Numéro de téléphone",
+  "updateProfile": "Mettre à jour le profil",
+  "noSavedArticles": "Aucun article enregistré pour le moment.",
+  "loading": "Chargement...",
+  "error": "Une erreur s'est produite.",
+  "logoutConfirmation": "Voulez-vous vraiment vous déconnecter ?",
+  "languageChanged": "Langue mise à jour avec succès.",
+  "personalInformation": "INFORMATIONS PERSONNELLES",
+  "emailAddress": "Adresse e-mail",
+  "mainLearningGoal": "Objectif principal d’apprentissage",
+  "saveChanges": "Enregistrer les modifications",
+  "dailyLearningReminder": "RAPPEL D’APPRENTISSAGE QUOTIDIEN",
+  "dailyReminder": "Rappel quotidien",
+  "reminderDescription": "Recevez une notification pour continuer à apprendre.",
+  "reminderTime": "Heure du rappel",
+  "chooseDailyLearningTime": "Choisissez votre heure quotidienne d’apprentissage",
+  "account": "COMPTE",
+  "deleteAccount": "Supprimer le compte",
+  "deleteAccountDescription": "Supprime définitivement votre compte, vos articles enregistrés et votre progression.",
+  "deleteAccountConfirmation": "Cette action supprimera définitivement votre compte, vos articles enregistrés et votre progression.",
+  "delete": "Supprimer",
+  "reminderSaved": "Paramètres du rappel enregistrés avec succès.",
+  "reminderSaveError": "Impossible d’enregistrer les paramètres du rappel : {error}",
+  "@reminderSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "reminderSyncError": "Impossible de synchroniser les paramètres du rappel : {error}",
+  "@reminderSyncError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "username": "Nom d’utilisateur",
+  "welcomeEyebrow": "SUIVEZ VOTRE CURIOSITÉ",
+  "welcomeHeadline": "Un peu d’apprentissage.\nUn monde plus vaste.",
+  "welcomeDescription": "Découvrez une nouvelle idée, appropriez-vous-la et\nintégrez-la à votre quotidien.",
+  "termsIntro": "En continuant, vous acceptez nos ",
+  "termsPrivacy": "Conditions et politique de confidentialité.",
+  "loginWelcomeTitle": "Bon retour",
+  "loginHeaderTitle": "Votre curiosité\nnous a manqué.",
+  "loginHeaderSubtitle": "Connectez-vous pour reprendre là où vous en étiez.",
+  "loginSavedReads": "Vos lectures enregistrées et votre progression vous attendent.",
+  "createAccountTitle": "Créer votre compte",
+  "registerHeaderTitle": "Faites place aux\nnouvelles idées.",
+  "registerHeaderSubtitle": "Votre prochain chapitre commence ici.",
+  "enterEmail": "Saisissez votre e-mail",
+  "enterPassword": "Saisissez votre mot de passe",
+  "enterFullName": "Saisissez votre nom complet",
+  "enterEmailAddress": "Saisissez votre adresse e-mail",
+  "enterNewPassword": "Saisissez un mot de passe",
+  "enterPhoneNumber": "Saisissez votre numéro de téléphone",
+  "phoneSecurityHelper": "Utilisé uniquement pour sécuriser votre compte.",
+  "forgotPassword": "Mot de passe oublié ?",
+  "alreadyLearner": "Vous apprenez déjà avec nous ? ",
+  "welcomeBackMessage": "Bon retour !",
+  "loginFailed": "Échec de la connexion",
+  "registrationFailed": "Échec de l’inscription",
+  "strongPassword": "Mot de passe fort",
+  "weakPassword": "Mot de passe faible",
+  "passwordCharacterCount": "{count} caractères · {strength}",
+  "@passwordCharacterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "emailRequired": "L’adresse e-mail est obligatoire",
+  "validEmailRequired": "Saisissez une adresse e-mail valide",
+  "passwordRequired": "Le mot de passe est obligatoire",
+  "passwordMinLength": "Le mot de passe doit contenir au moins {count} caractères",
+  "@passwordMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordLowercase": "Ajoutez une lettre minuscule",
+  "passwordUppercase": "Ajoutez une lettre majuscule",
+  "passwordDigit": "Ajoutez un chiffre",
+  "passwordSpecial": "Ajoutez un caractère spécial",
+  "confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
+  "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+  "fullNameRequired": "Le nom complet est obligatoire",
+  "nameMinLength": "Le nom doit contenir au moins {count} caractères",
+  "@nameMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nameNoNumbers": "Le nom ne peut pas contenir de chiffres",
+  "nameMustContainLetters": "Le nom doit contenir des lettres",
+  "phoneRequired": "Le numéro de téléphone est obligatoire",
+  "phoneFormatInvalid": "Le numéro doit commencer par + ou 0 et ne contenir que des chiffres",
+  "phoneInvalid": "Saisissez un numéro de téléphone valide",
+  "phoneDigitLength": "Le numéro doit contenir entre {min} et {max} chiffres",
+  "@phoneDigitLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "yourLearningProfile": "Votre profil d’apprentissage",
+  "onboardingStepOne": "ÉTAPE 1 SUR 3",
+  "aboutYou": "Quelques mots sur vous,\n{firstName}.",
+  "friend": "ami(e)",
+  "profileIntro": "Nous adapterons vos découvertes quotidiennes à votre vie et à vos envies d’apprentissage.",
+  "selectOccupation": "Choisissez votre profession",
+  "enterYourAge": "Saisissez votre âge",
+  "validAgeRequired": "Veuillez saisir un âge entre 1 et 120 ans.",
+  "selectGoal": "Choisissez un objectif",
+  "onboardingInfoTitle": "De petits pas. Une vision plus large.",
+  "onboardingInfoBody": "Quelques minutes de réflexion peuvent ouvrir une nouvelle façon de voir le monde.",
+  "continueLabel": "Continuer",
+  "profileDetailsEditable": "Vous pourrez modifier ces informations dans votre profil.",
+  "invalidAge": "Veuillez saisir un âge valide.",
+  "profileSaveError": "Impossible d’enregistrer votre profil.",
+  "occupationProductDesigner": "Designer produit",
+  "occupationSoftwareEngineer": "Ingénieur logiciel",
+  "occupationStudent": "Étudiant(e)",
+  "occupationTeacher": "Enseignant(e)",
+  "occupationHealthcare": "Santé",
+  "occupationOther": "Autre",
+  "goalBroadenPerspective": "Élargir mes horizons",
+  "goalAdvanceCareer": "Faire progresser ma carrière",
+  "goalNewSkill": "Apprendre une nouvelle compétence",
+  "goalForFun": "Pour le plaisir",
+  "editInterests": "Modifier vos centres d’intérêt",
+  "yourInterests": "Vos centres d’intérêt",
+  "onboardingStepTwo": "ÉTAPE 2 SUR 3",
+  "topicsHeadline": "Qu’est-ce qui\nvous attire ?",
+  "topicsDescription": "Choisissez les sujets qui éveillent votre curiosité. Laissons aussi une place à la découverte.",
+  "topicSelectedSingular": "1 thème sélectionné",
+  "topicSelectedPlural": "{count} thèmes sélectionnés",
+  "topicLimitReached": "Vous pouvez choisir jusqu’à 3 thèmes.",
+  "topicsLoadError": "Impossible de charger vos centres d’intérêt. Vérifiez votre connexion.",
+  "topicsSaveError": "Impossible d’enregistrer vos centres d’intérêt : {error}",
+  "saveTopics": "Enregistrer les thèmes",
+  "continueWithTopics": "Continuer avec {count} thèmes",
+  "continueWithOneTopic": "Continuer avec 1 thème",
+  "interestsEditable": "Vos centres d’intérêt peuvent évoluer. Modifiez-les à tout moment.",
+  "topicAI": "IA",
+  "topicScience": "Sciences",
+  "topicPsychology": "Psychologie",
+  "topicHealth": "Santé",
+  "topicHistory": "Histoire",
+  "topicBusiness": "Affaires",
+  "topicPhilosophy": "Philosophie",
+  "@aboutYou": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "@topicSelectedPlural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@topicsSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@continueWithTopics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

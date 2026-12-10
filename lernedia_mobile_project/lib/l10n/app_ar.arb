@@ -1,0 +1,225 @@
+{
+  "@@locale": "ar",
+  "appName": "Lernedia",
+  "welcome": "مرحباً بك في Lernedia",
+  "welcomeSubtitle": "تعلّم شيئاً جديداً كل يوم.",
+  "login": "تسجيل الدخول",
+  "register": "إنشاء حساب",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "fullName": "الاسم الكامل",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "home": "الرئيسية",
+  "library": "المكتبة",
+  "profile": "الملف الشخصي",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "selectLanguage": "اختر لغتك",
+  "english": "الإنجليزية",
+  "french": "الفرنسية",
+  "arabic": "العربية",
+  "logout": "تسجيل الخروج",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "edit": "تعديل",
+  "search": "بحث",
+  "articles": "المقالات",
+  "savedArticles": "المقالات المحفوظة",
+  "readingHistory": "سجل القراءة",
+  "topics": "المواضيع",
+  "learningGoal": "هدف التعلم",
+  "occupation": "المهنة",
+  "age": "العمر",
+  "phoneNumber": "رقم الهاتف",
+  "updateProfile": "تحديث الملف الشخصي",
+  "noSavedArticles": "لا توجد مقالات محفوظة حتى الآن.",
+  "loading": "جارٍ التحميل...",
+  "error": "حدث خطأ ما.",
+  "logoutConfirmation": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+  "languageChanged": "تم تحديث اللغة بنجاح.",
+  "personalInformation": "المعلومات الشخصية",
+  "emailAddress": "البريد الإلكتروني",
+  "mainLearningGoal": "هدف التعلم الرئيسي",
+  "saveChanges": "حفظ التغييرات",
+  "dailyLearningReminder": "تذكير التعلم اليومي",
+  "dailyReminder": "تذكير يومي",
+  "reminderDescription": "تلقي إشعار لمواصلة التعلم.",
+  "reminderTime": "وقت التذكير",
+  "chooseDailyLearningTime": "اختر وقت التعلم اليومي",
+  "account": "الحساب",
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountDescription": "يحذف حسابك ومقالاتك المحفوظة وتقدمك في التعلم نهائياً.",
+  "deleteAccountConfirmation": "سيؤدي هذا الإجراء إلى حذف حسابك ومقالاتك المحفوظة وتقدمك في التعلم نهائياً.",
+  "delete": "حذف",
+  "reminderSaved": "تم حفظ إعدادات التذكير بنجاح.",
+  "reminderSaveError": "تعذر حفظ إعدادات التذكير: {error}",
+  "@reminderSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "reminderSyncError": "تعذرت مزامنة إعدادات التذكير: {error}",
+  "@reminderSyncError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "username": "اسم المستخدم",
+  "welcomeEyebrow": "اتبع فضولك",
+  "welcomeHeadline": "قليل من التعلّم.\nعالم أكبر.",
+  "welcomeDescription": "اكتشف فكرة جديدة، واجعلها جزءًا منك،\nواصطحبها معك في يومك.",
+  "termsIntro": "بمتابعتك، فإنك توافق على ",
+  "termsPrivacy": "الشروط وسياسة الخصوصية.",
+  "loginWelcomeTitle": "مرحبًا بعودتك",
+  "loginHeaderTitle": "لقد افتقدنا\nفضولك.",
+  "loginHeaderSubtitle": "سجّل الدخول للمتابعة من حيث توقفت.",
+  "loginSavedReads": "قراءاتك المحفوظة وتقدمك في التعلّم بانتظارك.",
+  "createAccountTitle": "أنشئ حسابك",
+  "registerHeaderTitle": "أفسح المجال\nلأفكار جديدة.",
+  "registerHeaderSubtitle": "فصلك القادم يبدأ من هنا.",
+  "enterEmail": "أدخل بريدك الإلكتروني",
+  "enterPassword": "أدخل كلمة المرور",
+  "enterFullName": "أدخل اسمك الكامل",
+  "enterEmailAddress": "أدخل عنوان بريدك الإلكتروني",
+  "enterNewPassword": "أدخل كلمة المرور",
+  "enterPhoneNumber": "أدخل رقم الهاتف",
+  "phoneSecurityHelper": "يُستخدم فقط للمساعدة في تأمين حسابك.",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "alreadyLearner": "هل أنت متعلّم بالفعل؟ ",
+  "welcomeBackMessage": "مرحبًا بعودتك!",
+  "loginFailed": "فشل تسجيل الدخول",
+  "registrationFailed": "فشل إنشاء الحساب",
+  "strongPassword": "كلمة مرور قوية",
+  "weakPassword": "كلمة مرور ضعيفة",
+  "passwordCharacterCount": "{count} أحرف · {strength}",
+  "@passwordCharacterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "emailRequired": "البريد الإلكتروني مطلوب",
+  "validEmailRequired": "أدخل عنوان بريد إلكتروني صالحًا",
+  "passwordRequired": "كلمة المرور مطلوبة",
+  "passwordMinLength": "يجب ألا تقل كلمة المرور عن {count} أحرف",
+  "@passwordMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordLowercase": "يجب أن تحتوي على حرف صغير",
+  "passwordUppercase": "يجب أن تحتوي على حرف كبير",
+  "passwordDigit": "يجب أن تحتوي على رقم",
+  "passwordSpecial": "يجب أن تحتوي على رمز خاص",
+  "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
+  "fullNameRequired": "الاسم الكامل مطلوب",
+  "nameMinLength": "يجب ألا يقل الاسم عن {count} أحرف",
+  "@nameMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nameNoNumbers": "لا يمكن أن يحتوي الاسم على أرقام",
+  "nameMustContainLetters": "يجب أن يحتوي الاسم على أحرف",
+  "phoneRequired": "رقم الهاتف مطلوب",
+  "phoneFormatInvalid": "يجب أن يبدأ الرقم بـ + أو 0 وأن يحتوي على أرقام فقط",
+  "phoneInvalid": "أدخل رقم هاتف صالحًا",
+  "phoneDigitLength": "يجب أن يتراوح عدد أرقام الهاتف بين {min} و{max}",
+  "@phoneDigitLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "yourLearningProfile": "ملفك التعليمي",
+  "onboardingStepOne": "الخطوة 1 من 3",
+  "aboutYou": "لنتعرف عليك قليلًا،\n{firstName}.",
+  "friend": "صديقي",
+  "profileIntro": "سنصمم اكتشافاتك اليومية بما يناسب حياتك وما ترغب في تعلمه.",
+  "selectOccupation": "اختر مهنتك",
+  "enterYourAge": "أدخل عمرك",
+  "validAgeRequired": "يرجى إدخال عمر بين 1 و120 سنة.",
+  "selectGoal": "اختر هدفك",
+  "onboardingInfoTitle": "خطوات صغيرة. آفاق أوسع.",
+  "onboardingInfoBody": "بضع دقائق من التأمل قد تفتح أمامك طريقة جديدة لرؤية العالم.",
+  "continueLabel": "متابعة",
+  "profileDetailsEditable": "يمكنك تغيير هذه التفاصيل من ملفك الشخصي.",
+  "invalidAge": "يرجى إدخال عمر صحيح.",
+  "profileSaveError": "تعذر حفظ ملفك الشخصي.",
+  "occupationProductDesigner": "مصمم منتجات",
+  "occupationSoftwareEngineer": "مهندس برمجيات",
+  "occupationStudent": "طالب",
+  "occupationTeacher": "معلم",
+  "occupationHealthcare": "الرعاية الصحية",
+  "occupationOther": "أخرى",
+  "goalBroadenPerspective": "توسيع آفاقي",
+  "goalAdvanceCareer": "تطوير مسيرتي المهنية",
+  "goalNewSkill": "تعلم مهارة جديدة",
+  "goalForFun": "للمتعة فقط",
+  "editInterests": "تعديل اهتماماتك",
+  "yourInterests": "اهتماماتك",
+  "onboardingStepTwo": "الخطوة 2 من 3",
+  "topicsHeadline": "ما الذي\nيجذب اهتمامك؟",
+  "topicsDescription": "اختر المواضيع التي تثير فضولك، واترك مساحة صغيرة للاكتشافات غير المتوقعة.",
+  "topicSelectedSingular": "تم اختيار موضوع واحد",
+  "topicSelectedPlural": "تم اختيار {count} مواضيع",
+  "topicLimitReached": "يمكنك اختيار ثلاثة مواضيع كحد أقصى.",
+  "topicsLoadError": "تعذر تحميل اهتماماتك المحفوظة. تحقق من اتصالك بالإنترنت.",
+  "topicsSaveError": "تعذر حفظ اهتماماتك: {error}",
+  "saveTopics": "حفظ المواضيع",
+  "continueWithTopics": "المتابعة مع {count} مواضيع",
+  "continueWithOneTopic": "المتابعة مع موضوع واحد",
+  "interestsEditable": "قد تتغير اهتماماتك. يمكنك تعديلها في أي وقت.",
+  "topicAI": "الذكاء الاصطناعي",
+  "topicScience": "العلوم",
+  "topicPsychology": "علم النفس",
+  "topicHealth": "الصحة",
+  "topicHistory": "التاريخ",
+  "topicBusiness": "الأعمال",
+  "topicPhilosophy": "الفلسفة",
+  "@aboutYou": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "@topicSelectedPlural": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@topicsSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@continueWithTopics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
