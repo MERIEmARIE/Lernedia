@@ -1,6 +1,12 @@
+import 'dart:async';
+
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/network/api_client.dart';
+import '../../../data/repositories/sqlite_profile_repository.dart';
+import '../../../data/repositories/sqlite_sync_queue_repository.dart';
+import '../../../data/services/sync_service.dart';
 
 class AuthService {
   AuthService();
@@ -64,8 +70,24 @@ class AuthService {
           ? Map<String, dynamic>.from(data['user'] as Map)
           : <String, dynamic>{};
 
+      final djangoUserId = (userData['id'] as num?)?.toInt() ?? 0;
+      if (djangoUserId != 0) {
+        await SqliteSyncQueueRepository().prepareAccount(djangoUserId);
+        await SqliteProfileRepository().cacheProfile(
+          djangoUserId: djangoUserId,
+          email: userData['email'] as String? ?? normalizedEmail,
+          fullName: userData['full_name'] as String? ?? normalizedName,
+          phoneNumber: normalizedPhone,
+          occupation: userData['occupation'] as String? ?? '',
+          age: (userData['age'] as num?)?.toInt(),
+          learningGoal: userData['learning_goal'] as String? ?? '',
+        );
+        unawaited(SyncService.instance.syncAll());
+      }
+
       return AuthResult.success(
         AuthUser(
+          id: djangoUserId,
           email: userData['email'] as String? ?? normalizedEmail,
           fullName: userData['full_name'] as String? ?? normalizedName,
           phoneNumber: normalizedPhone,
@@ -116,9 +138,30 @@ class AuthService {
 
       final profile = await _fetchProfile();
 
+      if (profile != null && profile.id != 0) {
+        await SqliteSyncQueueRepository().prepareAccount(profile.id);
+        unawaited(SyncService.instance.syncAll());
+      } else {
+        final loginUserId = (userData['id'] as num?)?.toInt() ?? 0;
+        if (loginUserId != 0) {
+          await SqliteSyncQueueRepository().prepareAccount(loginUserId);
+          await SqliteProfileRepository().cacheProfile(
+            djangoUserId: loginUserId,
+            email: userData['email'] as String? ?? normalizedEmail,
+            fullName: userData['full_name'] as String? ?? '',
+            phoneNumber: userData['phone_number'] as String? ?? '',
+            occupation: userData['occupation'] as String? ?? '',
+            age: (userData['age'] as num?)?.toInt(),
+            learningGoal: userData['learning_goal'] as String? ?? '',
+          );
+          unawaited(SyncService.instance.syncAll());
+        }
+      }
+
       return AuthResult.success(
         profile ??
             AuthUser(
+              id: (userData['id'] as num?)?.toInt() ?? 0,
               email: userData['email'] as String? ?? normalizedEmail,
               fullName: userData['full_name'] as String? ?? '',
               phoneNumber: '',
@@ -136,6 +179,19 @@ class AuthService {
     final token = await _api.getToken();
 
     if (token == null || token.isEmpty) return null;
+
+    final cachedId = await SqliteSyncQueueRepository().getState('django_user_id');
+    final djangoUserId = int.tryParse(cachedId ?? '');
+
+    if (djangoUserId != null && djangoUserId != 0) {
+      final cachedProfile =
+          await SqliteProfileRepository().getProfile(djangoUserId);
+
+      if (cachedProfile != null) {
+        unawaited(_fetchProfile());
+        return _userFromCachedProfile(cachedProfile);
+      }
+    }
 
     return _fetchProfile();
   }
@@ -192,8 +248,10 @@ class AuthService {
       }
 
       final data = _api.decodeResponse(response);
+      final profile = _userFromJson(data);
+      await _cacheProfile(profile);
 
-      return AuthResult.success(_userFromJson(data));
+      return AuthResult.success(profile);
     } on http.ClientException {
       return AuthResult.failure('Cannot connect to the server.');
     } catch (error) {
@@ -212,6 +270,18 @@ class AuthService {
       }
 
       await _api.clearToken();
+
+      final djangoUserId = await SqliteSyncQueueRepository().getState('django_user_id');
+      final parsedId = int.tryParse(djangoUserId ?? '');
+
+      if (parsedId != null && parsedId != 0) {
+        await SqliteProfileRepository().deleteProfile(parsedId);
+        await SqliteSyncQueueRepository().clearAccountData(parsedId);
+      }
+
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.remove('selected_topics');
+
       return AuthResult.success();
     } on http.ClientException {
       return AuthResult.failure('Cannot connect to the server.');
@@ -225,12 +295,25 @@ class AuthService {
       final token = await _api.getToken();
 
       if (token != null && token.isNotEmpty) {
+        await SyncService.instance.syncAll();
         await _api.post('/api/accounts/logout/').timeout(_timeout);
       }
     } catch (_) {
-      // Clear the local session even if the server is unavailable.
+      // Preserve offline data and queue it for synchronization later.
     } finally {
       await _api.clearToken();
+
+      final djangoUserId =
+          await SqliteSyncQueueRepository().getState('django_user_id');
+      final parsedId = int.tryParse(djangoUserId ?? '');
+      if (parsedId != null && parsedId != 0) {
+        await SqliteProfileRepository().deleteProfile(parsedId);
+      }
+      await SqliteSyncQueueRepository().clearAccountState();
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('selected_topics');
+      await prefs.remove('subscribed_topics');
     }
   }
 
@@ -252,14 +335,37 @@ class AuthService {
 
       if (response.statusCode != 200) return null;
 
-      return _userFromJson(_api.decodeResponse(response));
+      final profile = _userFromJson(_api.decodeResponse(response));
+      if (profile.id != 0) {
+        await _cacheProfile(profile);
+        await SqliteSyncQueueRepository().setState(
+          'django_user_id',
+          profile.id.toString(),
+        );
+      }
+
+      return profile;
     } catch (_) {
       return null;
     }
   }
 
+  AuthUser _userFromCachedProfile(CachedProfileRecord row) {
+    return AuthUser(
+      id: row.djangoUserId,
+      email: row.email,
+      fullName: row.fullName,
+      phoneNumber: row.phoneNumber,
+      occupation: row.occupation,
+      age: row.age,
+      learningGoal: row.learningGoal,
+      createdAt: DateTime.tryParse(row.updatedAt) ?? DateTime.now(),
+    );
+  }
+
   AuthUser _userFromJson(Map<String, dynamic> data) {
     return AuthUser(
+      id: (data['id'] as num?)?.toInt() ?? 0,
       email: data['email'] as String? ?? '',
       fullName: data['full_name'] as String? ?? '',
       phoneNumber: data['phone_number'] as String? ?? '',
@@ -297,9 +403,22 @@ class AuthService {
 
     return 'Something went wrong. Please try again.';
   }
+
+  Future<void> _cacheProfile(AuthUser profile) async {
+    await SqliteProfileRepository().cacheProfile(
+      djangoUserId: profile.id,
+      email: profile.email,
+      fullName: profile.fullName,
+      phoneNumber: profile.phoneNumber,
+      occupation: profile.occupation,
+      age: profile.age,
+      learningGoal: profile.learningGoal,
+    );
+  }
 }
 
 class AuthUser {
+  final int id;
   final String email;
   final String fullName;
   final String phoneNumber;
@@ -309,6 +428,7 @@ class AuthUser {
   final DateTime createdAt;
 
   const AuthUser({
+    required this.id,
     required this.email,
     required this.fullName,
     required this.phoneNumber,

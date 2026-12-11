@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -8,8 +7,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
 # Security
-SECRET_KEY = os.getenv('SECRET_KEY')
-DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-lernedia-local-development')
+DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -19,7 +18,10 @@ ALLOWED_HOSTS = [
     ).split(',')
 ]
 
-ALLOWED_HOSTS.append('testserver')
+ALLOWED_HOSTS.extend([
+    '10.85.222.115',
+    'testserver',
+])
 
 # Applications
 INSTALLED_APPS = [
