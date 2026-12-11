@@ -145,6 +145,10 @@ class QuizCubit extends Cubit<QuizState> {
       final result = await repository.submitQuiz(
         quizId: quizId,
         answers: List<int>.from(_answers),
+        articleTitle: articleTitle,
+        category: topic,
+        score: state.results.where((isCorrect) => isCorrect).length,
+        answerCorrectness: List<bool>.from(state.results),
       );
 
       if (isClosed) return;

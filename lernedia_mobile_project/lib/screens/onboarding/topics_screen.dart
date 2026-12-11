@@ -22,11 +22,10 @@ class TopicsScreen extends StatefulWidget {
 }
 
 class _TopicsScreenState extends State<TopicsScreen> {
-  final Set<String> _selectedTopics = {'AI', 'Science', 'Psychology'};
+  final Set<String> _selectedTopics = <String>{};
 
   final LocalStorageService _localStorageService = LocalStorageService();
 
-  bool _isLoading = true;
   bool _isSaving = false;
 
   final List<Map<String, dynamic>> _topics = [
@@ -46,36 +45,31 @@ class _TopicsScreenState extends State<TopicsScreen> {
   }
 
   Future<void> _loadSelectedTopics() async {
-    final l = AppLocalizations.of(context)!;
-
     try {
-      final preferences = await _localStorageService.getUserPreferences();
+      final preferences = await _localStorageService
+          .getUserPreferences()
+          .timeout(const Duration(seconds: 5));
 
       if (!mounted) return;
 
-      if (preferences.selectedTopics.isNotEmpty) {
-        setState(() {
-          _selectedTopics
-            ..clear()
-            ..addAll(preferences.selectedTopics);
-        });
-      }
-    } catch (e) {
+      setState(() {
+        _selectedTopics
+          ..clear()
+          ..addAll(preferences.selectedTopics);
+      });
+    } catch (_) {
       if (!mounted) return;
 
+      final l = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.topicsLoadError)));
-    } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
     }
   }
 
   void _toggleTopic(String label) {
     final l = AppLocalizations.of(context)!;
 
-    if (_isLoading || _isSaving) return;
+    if (_isSaving) return;
 
     if (_selectedTopics.contains(label)) {
       setState(() => _selectedTopics.remove(label));
@@ -98,11 +92,11 @@ class _TopicsScreenState extends State<TopicsScreen> {
   Future<void> _handleContinue() async {
     final l = AppLocalizations.of(context)!;
 
-    if (_selectedTopics.isEmpty || _isSaving || _isLoading) return;
-
-    setState(() => _isSaving = true);
+    if (_selectedTopics.isEmpty || _isSaving) return;
 
     try {
+      setState(() => _isSaving = true);
+
       await _localStorageService.saveUserPreferences(
         UserPreferences(selectedTopics: _selectedTopics.toList()),
       );
@@ -128,7 +122,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
           ),
         ),
       );
-
+    } finally {
       setState(() => _isSaving = false);
     }
   }
@@ -204,29 +198,21 @@ class _TopicsScreenState extends State<TopicsScreen> {
                       style: AppTextStyles.supporting.copyWith(height: 1.5),
                     ),
                     const SizedBox(height: AppSpacing.xl),
-                    if (_isLoading)
-                      const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(24),
-                          child: CircularProgressIndicator(),
-                        ),
-                      )
-                    else
-                      Wrap(
-                        spacing: AppSpacing.sm,
-                        runSpacing: AppSpacing.md,
-                        children: _topics.map((topic) {
-                          final label = topic['label'] as String;
-                          final icon = topic['icon'] as IconData;
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.md,
+                      children: _topics.map((topic) {
+                        final label = topic['label'] as String;
+                        final icon = topic['icon'] as IconData;
 
-                          return TopicChip(
-                            label: _topicLabel(label, l),
-                            icon: icon,
-                            isSelected: _selectedTopics.contains(label),
-                            onTap: () => _toggleTopic(label),
-                          );
-                        }).toList(),
-                      ),
+                        return TopicChip(
+                          label: _topicLabel(label, l),
+                          icon: icon,
+                          isSelected: _selectedTopics.contains(label),
+                          onTap: () => _toggleTopic(label),
+                        );
+                      }).toList(),
+                    ),
                     const SizedBox(height: AppSpacing.xl),
                     Row(
                       children: [
@@ -263,7 +249,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: count > 0 && !_isSaving && !_isLoading
+                      onPressed: count > 0 && !_isSaving
                           ? _handleContinue
                           : null,
                       child: _isSaving
@@ -273,12 +259,12 @@ class _TopicsScreenState extends State<TopicsScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : Text(
-                              widget.isEditing
-                                  ? l.saveTopics
-                                  : count == 1
-                                  ? l.continueWithOneTopic
-                                  : l.continueWithTopics(count),
-                            ),
+                            widget.isEditing
+                                ? l.saveTopics
+                                : count == 1
+                                ? l.continueWithOneTopic
+                                : l.continueWithTopics(count),
+                          ),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
