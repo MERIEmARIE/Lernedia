@@ -1,7 +1,7 @@
 class ApiConfig {
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.85.222.115:8000',
+    defaultValue: 'https://77.216.224.127',
   );
 
   static const String accounts = '$baseUrl/api/accounts';
