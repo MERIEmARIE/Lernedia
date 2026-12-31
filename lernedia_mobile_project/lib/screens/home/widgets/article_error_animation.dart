@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class ArticleErrorAnimation extends StatefulWidget {
   final VoidCallback onRetry;
@@ -39,6 +40,7 @@ class _ArticleErrorAnimationState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -57,22 +59,22 @@ class _ArticleErrorAnimationState
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'No discoveries this time!',
-              style: TextStyle(
+            Text(
+              l10n.noDiscoveriesThisTime,
+              style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              "We couldn't find an article right now.\nLet's try another discovery!",
+            Text(
+              l10n.articleLoadErrorMessage,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: widget.onRetry,
-              child: const Text('Try again'),
+              child: Text(l10n.tryAgain),
             ),
           ],
         );

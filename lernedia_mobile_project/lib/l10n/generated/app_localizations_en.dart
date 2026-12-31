@@ -478,4 +478,220 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get topicPhilosophy => 'Philosophy';
+
+  @override
+  String get featureComingSoon => 'This feature will be available soon.';
+
+  @override
+  String get categoryGeneral => 'General';
+
+  @override
+  String get welcomeGreeting => 'Welcome.';
+
+  @override
+  String welcomeGreetingNamed(String firstName) {
+    return 'Welcome, $firstName.';
+  }
+
+  @override
+  String get homeSubtitle => 'A new idea is a good place to start.';
+
+  @override
+  String get discoverRandomArticle => 'Discover a Random Article';
+
+  @override
+  String get editTopics => 'Edit topics';
+
+  @override
+  String get discoveringSomethingNew => 'Discovering something new...';
+
+  @override
+  String get findingInterestingIdea => 'Finding an interesting idea for you.';
+
+  @override
+  String get noDiscoveriesThisTime => 'No discoveries this time!';
+
+  @override
+  String get articleLoadErrorMessage =>
+      'We couldn\'t find an article right now.\nLet\'s try another discovery!';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get momentOfDiscovery => 'A moment of discovery';
+
+  @override
+  String get couldNotLoadFullArticle => 'Could not load the full article.';
+
+  @override
+  String get couldNotUpdateBookmark => 'Could not update bookmark.';
+
+  @override
+  String get notEnoughContentForQuiz =>
+      'There is not enough article content to generate a quiz.';
+
+  @override
+  String topicQuizTitle(String topic) {
+    return '$topic Quiz';
+  }
+
+  @override
+  String get takeAQuiz => 'Take a Quiz';
+
+  @override
+  String get preparingYourReading => 'Preparing your reading...';
+
+  @override
+  String get gatheringKnowledge => 'Gathering knowledge, one page at a time.';
+
+  @override
+  String get yourLibrary => 'Your Library';
+
+  @override
+  String get yourLibraryHeading => 'Your library.';
+
+  @override
+  String get librarySubtitle => 'All your saved discoveries, in one place.';
+
+  @override
+  String get searchSavedArticlesHint => 'Search your saved articles...';
+
+  @override
+  String get noArticlesFound => 'No articles found.';
+
+  @override
+  String get categoryAll => 'All';
+
+  @override
+  String get categoryTechnology => 'Technology';
+
+  @override
+  String get categorySaved => 'Saved';
+
+  @override
+  String get profileLoadError =>
+      'Unable to load your profile. Check your connection and try again.';
+
+  @override
+  String get notProvided => 'Not provided';
+
+  @override
+  String get defaultUser => 'User';
+
+  @override
+  String yearsOld(String age) {
+    return '$age years';
+  }
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get aboutYouLabel => 'About you';
+
+  @override
+  String get updateSettings => 'Update settings';
+
+  @override
+  String get yourProfile => 'Your profile';
+
+  @override
+  String get goToLogin => 'Go to login';
+
+  @override
+  String get historyEntryDeleted => 'History entry deleted.';
+
+  @override
+  String get historyDeleteError => 'Could not delete this entry.';
+
+  @override
+  String durationSeconds(int seconds) {
+    return '$seconds sec';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '${hours}h ${minutes}min';
+  }
+
+  @override
+  String get readingHistoryLoadError => 'Could not load your reading history.';
+
+  @override
+  String get noReadingHistory => 'No reading history yet.';
+
+  @override
+  String get articlesOpenedAppearHere => 'Articles you open will appear here.';
+
+  @override
+  String percentCompleted(int progress) {
+    return '$progress% completed';
+  }
+
+  @override
+  String get profileUpdated => 'Profile updated successfully.';
+
+  @override
+  String get deleteAccountError => 'Could not delete your account.';
+
+  @override
+  String get emailCannotBeChanged => 'Email address cannot be changed here.';
+
+  @override
+  String get savingQuizResults => 'Saving your quiz results...';
+
+  @override
+  String get noQuestionsAvailable => 'No questions available.';
+
+  @override
+  String get couldNotSaveResults => 'Could not save your results.';
+
+  @override
+  String get retrySavingResults => 'Retry saving results';
+
+  @override
+  String questionProgress(int current, int total) {
+    return 'QUESTION $current OF $total';
+  }
+
+  @override
+  String get correctAnswer => 'Correct';
+
+  @override
+  String get incorrectAnswer => 'Incorrect';
+
+  @override
+  String get chooseAnswerHint => 'Choose your answer, then check';
+
+  @override
+  String get seeResults => 'See results';
+
+  @override
+  String get nextQuestion => 'Next question';
+
+  @override
+  String get checkAnswer => 'Check answer';
+
+  @override
+  String get quizSummary => 'Quiz Summary';
+
+  @override
+  String get quizComplete => 'QUIZ COMPLETE';
+
+  @override
+  String get quizResult => 'Result';
+
+  @override
+  String percentCorrect(int percent) {
+    return '($percent% correct)';
+  }
+
+  @override
+  String get backToHome => 'Back to Home';
 }

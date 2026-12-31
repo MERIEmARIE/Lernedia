@@ -23,6 +23,7 @@ import '../articles/article_reader_screen.dart';
 import '../library/library_screen.dart';
 import '../profile/profile_screen.dart';
 import '../onboarding/topics_screen.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
@@ -71,8 +72,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showComingSoon() {
+    final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('This feature will be available soon.')),
+      SnackBar(content: Text(l10n.featureComingSoon)),
     );
   }
 

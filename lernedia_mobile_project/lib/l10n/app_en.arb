@@ -221,5 +221,139 @@
         "type": "int"
       }
     }
-  }
+  },
+  "featureComingSoon": "This feature will be available soon.",
+  "categoryGeneral": "General",
+  "welcomeGreeting": "Welcome.",
+  "welcomeGreetingNamed": "Welcome, {firstName}.",
+  "@welcomeGreetingNamed": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSubtitle": "A new idea is a good place to start.",
+  "discoverRandomArticle": "Discover a Random Article",
+  "editTopics": "Edit topics",
+  "discoveringSomethingNew": "Discovering something new...",
+  "findingInterestingIdea": "Finding an interesting idea for you.",
+  "noDiscoveriesThisTime": "No discoveries this time!",
+  "articleLoadErrorMessage": "We couldn't find an article right now.\nLet's try another discovery!",
+  "tryAgain": "Try again",
+  "momentOfDiscovery": "A moment of discovery",
+  "couldNotLoadFullArticle": "Could not load the full article.",
+  "couldNotUpdateBookmark": "Could not update bookmark.",
+  "notEnoughContentForQuiz": "There is not enough article content to generate a quiz.",
+  "topicQuizTitle": "{topic} Quiz",
+  "@topicQuizTitle": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "takeAQuiz": "Take a Quiz",
+  "preparingYourReading": "Preparing your reading...",
+  "gatheringKnowledge": "Gathering knowledge, one page at a time.",
+  "yourLibrary": "Your Library",
+  "yourLibraryHeading": "Your library.",
+  "librarySubtitle": "All your saved discoveries, in one place.",
+  "searchSavedArticlesHint": "Search your saved articles...",
+  "noArticlesFound": "No articles found.",
+  "categoryAll": "All",
+  "categoryTechnology": "Technology",
+  "categorySaved": "Saved",
+  "profileLoadError": "Unable to load your profile. Check your connection and try again.",
+  "notProvided": "Not provided",
+  "defaultUser": "User",
+  "yearsOld": "{age} years",
+  "@yearsOld": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "phone": "Phone",
+  "aboutYouLabel": "About you",
+  "updateSettings": "Update settings",
+  "yourProfile": "Your profile",
+  "goToLogin": "Go to login",
+  "historyEntryDeleted": "History entry deleted.",
+  "historyDeleteError": "Could not delete this entry.",
+  "durationSeconds": "{seconds} sec",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours}h {minutes}min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "readingHistoryLoadError": "Could not load your reading history.",
+  "noReadingHistory": "No reading history yet.",
+  "articlesOpenedAppearHere": "Articles you open will appear here.",
+  "percentCompleted": "{progress}% completed",
+  "@percentCompleted": {
+    "placeholders": {
+      "progress": {
+        "type": "int"
+      }
+    }
+  },
+  "profileUpdated": "Profile updated successfully.",
+  "deleteAccountError": "Could not delete your account.",
+  "emailCannotBeChanged": "Email address cannot be changed here.",
+  "savingQuizResults": "Saving your quiz results...",
+  "noQuestionsAvailable": "No questions available.",
+  "couldNotSaveResults": "Could not save your results.",
+  "retrySavingResults": "Retry saving results",
+  "questionProgress": "QUESTION {current} OF {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "correctAnswer": "Correct",
+  "incorrectAnswer": "Incorrect",
+  "chooseAnswerHint": "Choose your answer, then check",
+  "seeResults": "See results",
+  "nextQuestion": "Next question",
+  "checkAnswer": "Check answer",
+  "quizSummary": "Quiz Summary",
+  "quizComplete": "QUIZ COMPLETE",
+  "quizResult": "Result",
+  "percentCorrect": "({percent}% correct)",
+  "@percentCorrect": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "backToHome": "Back to Home"
 }

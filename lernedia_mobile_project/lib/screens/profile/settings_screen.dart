@@ -163,6 +163,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _saveChanges() async {
     if (_profileSaving) return;
 
+    final l10n = AppLocalizations.of(context)!;
     final ageText = _ageController.text.trim();
     int? age;
 
@@ -171,7 +172,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
       if (age == null || age < 1 || age > 120) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Enter a valid age between 1 and 120.')),
+          SnackBar(content: Text(l10n.validAgeRequired)),
         );
         return;
       }
@@ -180,7 +181,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (_nameController.text.trim().isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Full name is required.')));
+      ).showSnackBar(SnackBar(content: Text(l10n.fullNameRequired)));
       return;
     }
 
@@ -201,7 +202,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     if (!result.success || result.user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.error ?? 'Could not save your profile.')),
+        SnackBar(content: Text(result.error ?? l10n.profileSaveError)),
       );
       return;
     }
@@ -209,7 +210,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final updated = UserProfileData.fromAuthUser(result.user!);
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Profile updated successfully.')),
+      SnackBar(content: Text(l10n.profileUpdated)),
     );
 
     Navigator.pop(context, updated);
@@ -294,7 +295,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(result.error ?? 'Could not delete your account.'),
+          content: Text(result.error ?? l10n.deleteAccountError),
         ),
       );
       return;
@@ -313,6 +314,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     TextInputType keyboardType = TextInputType.text,
     bool readOnly = false,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Column(
@@ -334,9 +336,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               color: readOnly ? AppColors.textSecondary : null,
             ),
             decoration: readOnly
-                ? const InputDecoration(
+                ? InputDecoration(
                     filled: true,
-                    helperText: 'Email address cannot be changed here.',
+                    helperText: l10n.emailCannotBeChanged,
                   )
                 : null,
           ),

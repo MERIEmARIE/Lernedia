@@ -1,8 +1,9 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/utils/topic_localizer.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class TopicsSection extends StatelessWidget {
   final List<String> selectedTopics;
@@ -16,11 +17,16 @@ class TopicsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final localizedTopics = selectedTopics
+        .map((topic) => localizeTopic(topic, l10n))
+        .join('  ');
+
     return Row(
       children: [
         Expanded(
           child: Text(
-            selectedTopics.join('  '),
+            localizedTopics,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.supporting.copyWith(
@@ -38,7 +44,7 @@ class TopicsSection extends StatelessWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: Text(
-            'Edit topics',
+            l10n.editTopics,
             style: AppTextStyles.supporting.copyWith(
               color: AppColors.action,
               fontWeight: FontWeight.w600,

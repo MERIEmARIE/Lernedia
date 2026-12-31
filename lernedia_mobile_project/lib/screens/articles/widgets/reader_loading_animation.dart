@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class ReaderLoadingAnimation extends StatefulWidget {
   const ReaderLoadingAnimation({super.key});
@@ -34,6 +35,7 @@ class _ReaderLoadingAnimationState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -49,16 +51,16 @@ class _ReaderLoadingAnimationState
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Preparing your reading...',
-              style: TextStyle(
+            Text(
+              l10n.preparingYourReading,
+              style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 15,
               ),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Gathering knowledge, one page at a time.',
+            Text(
+              l10n.gatheringKnowledge,
               textAlign: TextAlign.center,
             ),
           ],

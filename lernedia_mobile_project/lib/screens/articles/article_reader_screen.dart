@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/utils/topic_localizer.dart';
 import '../../data/services/article_service.dart';
 import '../../data/services/saved_articles_service.dart';
 import '../../data/services/reading_history_service.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../models/artilce.dart';
 import 'widgets/reader_loading_animation.dart';
 import '../quiz/quiz_screen.dart';
@@ -37,7 +39,7 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
 
   List<ArticleSection> _sections = [];
   bool _isLoadingContent = true;
-  String? _contentError;
+  bool _hasContentError = false;
 
   int _readingProgress = 0;
 
@@ -112,6 +114,7 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
     try {
       final sections = await _articleService.fetchArticleSections(
         widget.article.title,
+        articleUrl: widget.article.articleUrl,
       );
 
       if (!mounted) return;
@@ -124,7 +127,7 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
       if (!mounted) return;
 
       setState(() {
-        _contentError = 'Could not load the full article.';
+        _hasContentError = true;
         _isLoadingContent = false;
       });
     }
@@ -165,23 +168,23 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
     } catch (error) {
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not update bookmark.')),
+        SnackBar(content: Text(l10n.couldNotUpdateBookmark)),
       );
     }
   }
 
   void _openQuiz() {
+    final l10n = AppLocalizations.of(context)!;
     final articleContent = _sections
         .map((section) => '${section.heading}\n${section.content}')
         .join('\n\n');
 
     if (articleContent.trim().length < 200) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'There is not enough article content to generate a quiz.',
-          ),
+        SnackBar(
+          content: Text(l10n.notEnoughContentForQuiz),
         ),
       );
       return;
@@ -194,7 +197,9 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
           topic: widget.category,
           articleTitle: widget.article.title,
           articleContent: articleContent,
-          screenTitle: '${widget.category} Quiz',
+          screenTitle: l10n.topicQuizTitle(
+            localizeTopic(widget.category, l10n),
+          ),
           lessonSubtitle: widget.article.title,
         ),
       ),
@@ -215,6 +220,7 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -237,10 +243,10 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.arrow_back),
                         ),
-                        const Expanded(
+                        Expanded(
                           child: Text(
-                            'A moment of discovery',
-                            style: TextStyle(fontSize: 13),
+                            l10n.momentOfDiscovery,
+                            style: const TextStyle(fontSize: 13),
                           ),
                         ),
                         IconButton(
@@ -270,7 +276,7 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
                     ),
                     const SizedBox(height: 18),
                     Text(
-                      widget.category.toUpperCase(),
+                      localizeTopic(widget.category, l10n).toUpperCase(),
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: colors.primary,
                         letterSpacing: 1.2,
@@ -290,20 +296,20 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
                           child: ReaderLoadingAnimation(),
                         ),
                       )
-                    else if (_contentError != null)
+                    else if (_hasContentError)
                       Center(
                         child: Column(
                           children: [
-                            Text(_contentError!),
+                            Text(l10n.couldNotLoadFullArticle),
                             TextButton(
                               onPressed: () {
                                 setState(() {
                                   _isLoadingContent = true;
-                                  _contentError = null;
+                                  _hasContentError = false;
                                 });
                                 _loadSections();
                               },
-                              child: const Text('Try again'),
+                              child: Text(l10n.tryAgain),
                             ),
                           ],
                         ),
@@ -340,10 +346,10 @@ class _ArticleReaderScreenState extends State<ArticleReaderScreen> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: _isLoadingContent || _contentError != null
+                  onPressed: _isLoadingContent || _hasContentError
                       ? null
                       : _openQuiz,
-                  child: const Text('Take a Quiz'),
+                  child: Text(l10n.takeAQuiz),
                 ),
               ),
             ),

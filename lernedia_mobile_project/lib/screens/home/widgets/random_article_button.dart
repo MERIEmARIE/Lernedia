@@ -1,8 +1,8 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class RandomArticleButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -16,6 +16,8 @@ class RandomArticleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SizedBox(
       width: double.infinity,
       height: AppSpacing.buttonHeight,
@@ -31,7 +33,7 @@ class RandomArticleButton extends StatelessWidget {
                 ),
               )
             : Text(
-                'Discover a Random Article',
+                l10n.discoverRandomArticle,
                 style: AppTextStyles.button,
               ),
       ),

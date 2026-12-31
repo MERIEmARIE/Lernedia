@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class HomeBottomNavigation extends StatelessWidget {
   final int currentIndex;
@@ -20,14 +21,15 @@ class HomeBottomNavigation extends StatelessWidget {
     Icons.person_rounded,
   ];
 
-  static const List<String> _labels = [
-    'Home',
-    'Library',
-    'Profile',
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final labels = [
+      l10n.home,
+      l10n.library,
+      l10n.profile,
+    ];
+
     return Container(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       decoration: const BoxDecoration(
@@ -35,7 +37,7 @@ class HomeBottomNavigation extends StatelessWidget {
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
       child: Row(
-        children: List.generate(_labels.length, (index) {
+        children: List.generate(labels.length, (index) {
           final isSelected = currentIndex == index;
 
           return Expanded(
@@ -50,7 +52,7 @@ class HomeBottomNavigation extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    _labels[index],
+                    labels[index],
                     style: AppTextStyles.supporting.copyWith(
                       color: isSelected ? AppColors.action : AppColors.mauve,
                       fontWeight:

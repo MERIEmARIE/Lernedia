@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class LibrarySearchBar extends StatelessWidget {
   final ValueChanged<String> onChanged;
@@ -14,10 +15,11 @@ class LibrarySearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return TextField(
       onChanged: onChanged,
       decoration: InputDecoration(
-        hintText: 'Search your saved articles...',
+        hintText: l10n.searchSavedArticlesHint,
         prefixIcon: const Icon(
           Icons.search_rounded,
           color: AppColors.mauve,

@@ -972,6 +972,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Philosophy'**
   String get topicPhilosophy;
+
+  /// No description provided for @featureComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature will be available soon.'**
+  String get featureComingSoon;
+
+  /// No description provided for @categoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get categoryGeneral;
+
+  /// No description provided for @welcomeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome.'**
+  String get welcomeGreeting;
+
+  /// No description provided for @welcomeGreetingNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {firstName}.'**
+  String welcomeGreetingNamed(String firstName);
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new idea is a good place to start.'**
+  String get homeSubtitle;
+
+  /// No description provided for @discoverRandomArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover a Random Article'**
+  String get discoverRandomArticle;
+
+  /// No description provided for @editTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit topics'**
+  String get editTopics;
+
+  /// No description provided for @discoveringSomethingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovering something new...'**
+  String get discoveringSomethingNew;
+
+  /// No description provided for @findingInterestingIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding an interesting idea for you.'**
+  String get findingInterestingIdea;
+
+  /// No description provided for @noDiscoveriesThisTime.
+  ///
+  /// In en, this message translates to:
+  /// **'No discoveries this time!'**
+  String get noDiscoveriesThisTime;
+
+  /// No description provided for @articleLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find an article right now.\nLet\'s try another discovery!'**
+  String get articleLoadErrorMessage;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @momentOfDiscovery.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment of discovery'**
+  String get momentOfDiscovery;
+
+  /// No description provided for @couldNotLoadFullArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the full article.'**
+  String get couldNotLoadFullArticle;
+
+  /// No description provided for @couldNotUpdateBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update bookmark.'**
+  String get couldNotUpdateBookmark;
+
+  /// No description provided for @notEnoughContentForQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough article content to generate a quiz.'**
+  String get notEnoughContentForQuiz;
+
+  /// No description provided for @topicQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic} Quiz'**
+  String topicQuizTitle(String topic);
+
+  /// No description provided for @takeAQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a Quiz'**
+  String get takeAQuiz;
+
+  /// No description provided for @preparingYourReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your reading...'**
+  String get preparingYourReading;
+
+  /// No description provided for @gatheringKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Gathering knowledge, one page at a time.'**
+  String get gatheringKnowledge;
+
+  /// No description provided for @yourLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Library'**
+  String get yourLibrary;
+
+  /// No description provided for @yourLibraryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library.'**
+  String get yourLibraryHeading;
+
+  /// No description provided for @librarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All your saved discoveries, in one place.'**
+  String get librarySubtitle;
+
+  /// No description provided for @searchSavedArticlesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your saved articles...'**
+  String get searchSavedArticlesHint;
+
+  /// No description provided for @noArticlesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles found.'**
+  String get noArticlesFound;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
+
+  /// No description provided for @categoryTechnology.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology'**
+  String get categoryTechnology;
+
+  /// No description provided for @categorySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get categorySaved;
+
+  /// No description provided for @profileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your profile. Check your connection and try again.'**
+  String get profileLoadError;
+
+  /// No description provided for @notProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get notProvided;
+
+  /// No description provided for @defaultUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get defaultUser;
+
+  /// No description provided for @yearsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years'**
+  String yearsOld(String age);
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @aboutYouLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get aboutYouLabel;
+
+  /// No description provided for @updateSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Update settings'**
+  String get updateSettings;
+
+  /// No description provided for @yourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get yourProfile;
+
+  /// No description provided for @goToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to login'**
+  String get goToLogin;
+
+  /// No description provided for @historyEntryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'History entry deleted.'**
+  String get historyEntryDeleted;
+
+  /// No description provided for @historyDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete this entry.'**
+  String get historyDeleteError;
+
+  /// No description provided for @durationSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} sec'**
+  String durationSeconds(int seconds);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(int minutes);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}min'**
+  String durationHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @readingHistoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your reading history.'**
+  String get readingHistoryLoadError;
+
+  /// No description provided for @noReadingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading history yet.'**
+  String get noReadingHistory;
+
+  /// No description provided for @articlesOpenedAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles you open will appear here.'**
+  String get articlesOpenedAppearHere;
+
+  /// No description provided for @percentCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress}% completed'**
+  String percentCompleted(int progress);
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated successfully.'**
+  String get profileUpdated;
+
+  /// No description provided for @deleteAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete your account.'**
+  String get deleteAccountError;
+
+  /// No description provided for @emailCannotBeChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address cannot be changed here.'**
+  String get emailCannotBeChanged;
+
+  /// No description provided for @savingQuizResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your quiz results...'**
+  String get savingQuizResults;
+
+  /// No description provided for @noQuestionsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions available.'**
+  String get noQuestionsAvailable;
+
+  /// No description provided for @couldNotSaveResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your results.'**
+  String get couldNotSaveResults;
+
+  /// No description provided for @retrySavingResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry saving results'**
+  String get retrySavingResults;
+
+  /// No description provided for @questionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'QUESTION {current} OF {total}'**
+  String questionProgress(int current, int total);
+
+  /// No description provided for @correctAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get correctAnswer;
+
+  /// No description provided for @incorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get incorrectAnswer;
+
+  /// No description provided for @chooseAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your answer, then check'**
+  String get chooseAnswerHint;
+
+  /// No description provided for @seeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get seeResults;
+
+  /// No description provided for @nextQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get nextQuestion;
+
+  /// No description provided for @checkAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Check answer'**
+  String get checkAnswer;
+
+  /// No description provided for @quizSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz Summary'**
+  String get quizSummary;
+
+  /// No description provided for @quizComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'QUIZ COMPLETE'**
+  String get quizComplete;
+
+  /// No description provided for @quizResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get quizResult;
+
+  /// No description provided for @percentCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'({percent}% correct)'**
+  String percentCorrect(int percent);
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHome;
 }
 
 class _AppLocalizationsDelegate

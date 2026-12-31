@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class ArticleLoadingAnimation extends StatefulWidget {
   const ArticleLoadingAnimation({super.key});
@@ -34,6 +35,7 @@ class _ArticleLoadingAnimationState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -51,15 +53,15 @@ class _ArticleLoadingAnimationState
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Discovering something new...',
-              style: TextStyle(
+            Text(
+              l10n.discoveringSomethingNew,
+              style: const TextStyle(
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Finding an interesting idea for you.',
+            Text(
+              l10n.findingInterestingIdea,
               textAlign: TextAlign.center,
             ),
           ],

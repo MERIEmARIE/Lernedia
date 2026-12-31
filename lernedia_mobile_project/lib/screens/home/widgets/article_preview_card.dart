@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/topic_localizer.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class ArticlePreviewCard extends StatelessWidget {
   final String imageUrl;
@@ -23,6 +25,7 @@ class ArticlePreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.card),
@@ -65,7 +68,7 @@ class ArticlePreviewCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    category.toUpperCase(),
+                    localizeTopic(category, l10n).toUpperCase(),
                     style: AppTextStyles.label,
                   ),
 

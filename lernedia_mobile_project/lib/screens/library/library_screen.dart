@@ -1,10 +1,10 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/services/saved_articles_service.dart';
 import '../../cubits/library/library_cubit.dart';
 import '../../cubits/library/library_state.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../home/widgets/home_bottom_navigation.dart';
 import '../articles/article_reader_screen.dart';
 import '../profile/profile_screen.dart';
@@ -50,6 +50,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return BlocProvider.value(
       value: _libraryCubit,
       child: BlocBuilder<LibraryCubit, LibraryState>(
@@ -68,7 +70,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Your Library'),
+              title: Text(l10n.yourLibrary),
               centerTitle: false,
             ),
             body: SafeArea(
@@ -136,6 +138,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
     LibraryState state,
     List<Article> articles,
   ) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (state.status == LibraryStatus.loading ||
         state.status == LibraryStatus.initial) {
       return const Center(
@@ -149,12 +153,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              state.errorMessage ?? 'Something went wrong.',
+              state.errorMessage ?? l10n.error,
             ),
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () => _libraryCubit.loadArticles(),
-              child: const Text('Try again'),
+              child: Text(l10n.tryAgain),
             ),
           ],
         ),
@@ -165,8 +169,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
       return Center(
         child: Text(
           state.articles.isEmpty
-              ? 'No saved articles yet.'
-              : 'No articles found.',
+              ? l10n.noSavedArticles
+              : l10n.noArticlesFound,
         ),
       );
     }
