@@ -221,5 +221,84 @@
         "type": "int"
       }
     }
-  }
+  },
+  "featureComingSoon": "Cette fonctionnalité sera bientôt disponible.",
+  "categoryGeneral": "Général",
+  "welcomeGreeting": "Bienvenue.",
+  "welcomeGreetingNamed": "Bienvenue, {firstName}.",
+  "@welcomeGreetingNamed": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSubtitle": "Une nouvelle idée est un bon point de départ.",
+  "discoverRandomArticle": "Découvrir un article aléatoire",
+  "editTopics": "Modifier les thèmes",
+  "discoveringSomethingNew": "À la découverte d'une nouvelle idée...",
+  "findingInterestingIdea": "Nous cherchons une idée intéressante pour vous.",
+  "noDiscoveriesThisTime": "Aucune découverte cette fois-ci !",
+  "articleLoadErrorMessage": "Nous n'avons trouvé aucun article pour le moment.\nEssayons une autre découverte !",
+  "tryAgain": "Réessayer",
+  "momentOfDiscovery": "Un moment de découverte",
+  "couldNotLoadFullArticle": "Impossible de charger l'article complet.",
+  "couldNotUpdateBookmark": "Impossible de mettre à jour le favori.",
+  "notEnoughContentForQuiz": "Le contenu de l'article est insuffisant pour générer un quiz.",
+  "topicQuizTitle": "Quiz {topic}",
+  "@topicQuizTitle": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "takeAQuiz": "Faire un quiz",
+  "preparingYourReading": "Préparation de votre lecture...",
+  "gatheringKnowledge": "Rassembler le savoir, une page à la fois.",
+  "yourLibrary": "Votre bibliothèque",
+  "yourLibraryHeading": "Votre bibliothèque.",
+  "librarySubtitle": "Toutes vos découvertes enregistrées, au même endroit.",
+  "searchSavedArticlesHint": "Rechercher dans vos articles enregistrés...",
+  "noArticlesFound": "Aucun article trouvé.",
+  "categoryAll": "Tous",
+  "categoryTechnology": "Technologie",
+  "categorySaved": "Enregistré",
+  "profileLoadError": "Impossible de charger votre profil. Vérifiez votre connexion et réessayez.",
+  "notProvided": "Non renseigné",
+  "defaultUser": "Utilisateur",
+  "yearsOld": "{age} ans",
+  "phone": "Téléphone",
+  "aboutYouLabel": "À propos de vous",
+  "updateSettings": "Modifier les paramètres",
+  "yourProfile": "Votre profil",
+  "goToLogin": "Aller à la connexion",
+  "historyEntryDeleted": "Entrée d'historique supprimée.",
+  "historyDeleteError": "Impossible de supprimer cette entrée.",
+  "durationSeconds": "{seconds} s",
+  "durationMinutes": "{minutes} min",
+  "durationHoursMinutes": "{hours}h {minutes}min",
+  "readingHistoryLoadError": "Impossible de charger votre historique de lecture.",
+  "noReadingHistory": "Aucun historique de lecture pour le moment.",
+  "articlesOpenedAppearHere": "Les articles que vous ouvrez apparaîtront ici.",
+  "percentCompleted": "{progress} % terminé",
+  "profileUpdated": "Profil mis à jour avec succès.",
+  "deleteAccountError": "Impossible de supprimer votre compte.",
+  "emailCannotBeChanged": "L'adresse e-mail ne peut pas être modifiée ici.",
+  "savingQuizResults": "Enregistrement de vos résultats...",
+  "noQuestionsAvailable": "Aucune question disponible.",
+  "couldNotSaveResults": "Impossible d'enregistrer vos résultats.",
+  "retrySavingResults": "Réessayer d'enregistrer",
+  "questionProgress": "QUESTION {current} SUR {total}",
+  "correctAnswer": "Correct",
+  "incorrectAnswer": "Incorrect",
+  "chooseAnswerHint": "Choisissez votre réponse, puis vérifiez",
+  "seeResults": "Voir les résultats",
+  "nextQuestion": "Question suivante",
+  "checkAnswer": "Vérifier la réponse",
+  "quizSummary": "Résumé du quiz",
+  "quizComplete": "QUIZ TERMINÉ",
+  "quizResult": "Résultat",
+  "percentCorrect": "({percent} % de bonnes réponses)",
+  "backToHome": "Retour à l'accueil"
 }

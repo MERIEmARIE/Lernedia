@@ -221,5 +221,84 @@
         "type": "int"
       }
     }
-  }
+  },
+  "featureComingSoon": "ستتوفر هذه الميزة قريبًا.",
+  "categoryGeneral": "عام",
+  "welcomeGreeting": "مرحبًا.",
+  "welcomeGreetingNamed": "مرحبًا، {firstName}.",
+  "@welcomeGreetingNamed": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSubtitle": "فكرة جديدة هي بداية رائعة.",
+  "discoverRandomArticle": "اكتشف مقالًا عشوائيًا",
+  "editTopics": "تعديل المواضيع",
+  "discoveringSomethingNew": "جارٍ اكتشاف شيء جديد...",
+  "findingInterestingIdea": "نبحث لك عن فكرة مثيرة للاهتمام.",
+  "noDiscoveriesThisTime": "لا توجد اكتشافات هذه المرة!",
+  "articleLoadErrorMessage": "لم نتمكن من العثور على مقال الآن.\nلنجرّب اكتشافًا آخر!",
+  "tryAgain": "حاول مرة أخرى",
+  "momentOfDiscovery": "لحظة اكتشاف",
+  "couldNotLoadFullArticle": "تعذّر تحميل المقال بالكامل.",
+  "couldNotUpdateBookmark": "تعذّر تحديث الحفظ.",
+  "notEnoughContentForQuiz": "لا يوجد محتوى كافٍ في المقال لإنشاء اختبار.",
+  "topicQuizTitle": "اختبار {topic}",
+  "@topicQuizTitle": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "takeAQuiz": "ابدأ الاختبار",
+  "preparingYourReading": "جارٍ تجهيز القراءة...",
+  "gatheringKnowledge": "نجمع المعرفة صفحةً تلو الأخرى.",
+  "yourLibrary": "مكتبتك",
+  "yourLibraryHeading": "مكتبتك.",
+  "librarySubtitle": "جميع اكتشافاتك المحفوظة في مكان واحد.",
+  "searchSavedArticlesHint": "ابحث في مقالاتك المحفوظة...",
+  "noArticlesFound": "لم يتم العثور على مقالات.",
+  "categoryAll": "الكل",
+  "categoryTechnology": "التكنولوجيا",
+  "categorySaved": "محفوظ",
+  "profileLoadError": "تعذر تحميل ملفك الشخصي. تحقق من اتصالك وحاول مرة أخرى.",
+  "notProvided": "غير متوفر",
+  "defaultUser": "مستخدم",
+  "yearsOld": "{age} سنة",
+  "phone": "الهاتف",
+  "aboutYouLabel": "نبذة عنك",
+  "updateSettings": "تحديث الإعدادات",
+  "yourProfile": "ملفك الشخصي",
+  "goToLogin": "الانتقال إلى تسجيل الدخول",
+  "historyEntryDeleted": "تم حذف العنصر من السجل.",
+  "historyDeleteError": "تعذر حذف هذا العنصر.",
+  "durationSeconds": "{seconds} ث",
+  "durationMinutes": "{minutes} د",
+  "durationHoursMinutes": "{hours} س {minutes} د",
+  "readingHistoryLoadError": "تعذر تحميل سجل القراءة الخاص بك.",
+  "noReadingHistory": "لا يوجد سجل قراءة بعد.",
+  "articlesOpenedAppearHere": "ستظهر المقالات التي تفتحها هنا.",
+  "percentCompleted": "تمت قراءة {progress}%",
+  "profileUpdated": "تم تحديث الملف الشخصي بنجاح.",
+  "deleteAccountError": "تعذر حذف حسابك.",
+  "emailCannotBeChanged": "لا يمكن تغيير البريد الإلكتروني هنا.",
+  "savingQuizResults": "جارٍ حفظ نتائج الاختبار...",
+  "noQuestionsAvailable": "لا توجد أسئلة متاحة.",
+  "couldNotSaveResults": "تعذر حفظ نتائجك.",
+  "retrySavingResults": "إعادة محاولة الحفظ",
+  "questionProgress": "السؤال {current} من {total}",
+  "correctAnswer": "إجابة صحيحة",
+  "incorrectAnswer": "إجابة خاطئة",
+  "chooseAnswerHint": "اختر إجابتك، ثم تحقق منها",
+  "seeResults": "عرض النتائج",
+  "nextQuestion": "السؤال التالي",
+  "checkAnswer": "تحقق من الإجابة",
+  "quizSummary": "ملخص الاختبار",
+  "quizComplete": "اكتمل الاختبار",
+  "quizResult": "النتيجة",
+  "percentCorrect": "({percent}% صحيح)",
+  "backToHome": "العودة إلى الرئيسية"
 }

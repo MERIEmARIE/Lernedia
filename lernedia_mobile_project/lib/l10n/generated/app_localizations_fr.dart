@@ -482,4 +482,229 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get topicPhilosophy => 'Philosophie';
+
+  @override
+  String get featureComingSoon =>
+      'Cette fonctionnalité sera bientôt disponible.';
+
+  @override
+  String get categoryGeneral => 'Général';
+
+  @override
+  String get welcomeGreeting => 'Bienvenue.';
+
+  @override
+  String welcomeGreetingNamed(String firstName) {
+    return 'Bienvenue, $firstName.';
+  }
+
+  @override
+  String get homeSubtitle => 'Une nouvelle idée est un bon point de départ.';
+
+  @override
+  String get discoverRandomArticle => 'Découvrir un article aléatoire';
+
+  @override
+  String get editTopics => 'Modifier les thèmes';
+
+  @override
+  String get discoveringSomethingNew =>
+      'À la découverte d\'une nouvelle idée...';
+
+  @override
+  String get findingInterestingIdea =>
+      'Nous cherchons une idée intéressante pour vous.';
+
+  @override
+  String get noDiscoveriesThisTime => 'Aucune découverte cette fois-ci !';
+
+  @override
+  String get articleLoadErrorMessage =>
+      'Nous n\'avons trouvé aucun article pour le moment.\nEssayons une autre découverte !';
+
+  @override
+  String get tryAgain => 'Réessayer';
+
+  @override
+  String get momentOfDiscovery => 'Un moment de découverte';
+
+  @override
+  String get couldNotLoadFullArticle =>
+      'Impossible de charger l\'article complet.';
+
+  @override
+  String get couldNotUpdateBookmark => 'Impossible de mettre à jour le favori.';
+
+  @override
+  String get notEnoughContentForQuiz =>
+      'Le contenu de l\'article est insuffisant pour générer un quiz.';
+
+  @override
+  String topicQuizTitle(String topic) {
+    return 'Quiz $topic';
+  }
+
+  @override
+  String get takeAQuiz => 'Faire un quiz';
+
+  @override
+  String get preparingYourReading => 'Préparation de votre lecture...';
+
+  @override
+  String get gatheringKnowledge => 'Rassembler le savoir, une page à la fois.';
+
+  @override
+  String get yourLibrary => 'Votre bibliothèque';
+
+  @override
+  String get yourLibraryHeading => 'Votre bibliothèque.';
+
+  @override
+  String get librarySubtitle =>
+      'Toutes vos découvertes enregistrées, au même endroit.';
+
+  @override
+  String get searchSavedArticlesHint =>
+      'Rechercher dans vos articles enregistrés...';
+
+  @override
+  String get noArticlesFound => 'Aucun article trouvé.';
+
+  @override
+  String get categoryAll => 'Tous';
+
+  @override
+  String get categoryTechnology => 'Technologie';
+
+  @override
+  String get categorySaved => 'Enregistré';
+
+  @override
+  String get profileLoadError =>
+      'Impossible de charger votre profil. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get notProvided => 'Non renseigné';
+
+  @override
+  String get defaultUser => 'Utilisateur';
+
+  @override
+  String yearsOld(String age) {
+    return '$age ans';
+  }
+
+  @override
+  String get phone => 'Téléphone';
+
+  @override
+  String get aboutYouLabel => 'À propos de vous';
+
+  @override
+  String get updateSettings => 'Modifier les paramètres';
+
+  @override
+  String get yourProfile => 'Votre profil';
+
+  @override
+  String get goToLogin => 'Aller à la connexion';
+
+  @override
+  String get historyEntryDeleted => 'Entrée d\'historique supprimée.';
+
+  @override
+  String get historyDeleteError => 'Impossible de supprimer cette entrée.';
+
+  @override
+  String durationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '${hours}h ${minutes}min';
+  }
+
+  @override
+  String get readingHistoryLoadError =>
+      'Impossible de charger votre historique de lecture.';
+
+  @override
+  String get noReadingHistory => 'Aucun historique de lecture pour le moment.';
+
+  @override
+  String get articlesOpenedAppearHere =>
+      'Les articles que vous ouvrez apparaîtront ici.';
+
+  @override
+  String percentCompleted(int progress) {
+    return '$progress % terminé';
+  }
+
+  @override
+  String get profileUpdated => 'Profil mis à jour avec succès.';
+
+  @override
+  String get deleteAccountError => 'Impossible de supprimer votre compte.';
+
+  @override
+  String get emailCannotBeChanged =>
+      'L\'adresse e-mail ne peut pas être modifiée ici.';
+
+  @override
+  String get savingQuizResults => 'Enregistrement de vos résultats...';
+
+  @override
+  String get noQuestionsAvailable => 'Aucune question disponible.';
+
+  @override
+  String get couldNotSaveResults => 'Impossible d\'enregistrer vos résultats.';
+
+  @override
+  String get retrySavingResults => 'Réessayer d\'enregistrer';
+
+  @override
+  String questionProgress(int current, int total) {
+    return 'QUESTION $current SUR $total';
+  }
+
+  @override
+  String get correctAnswer => 'Correct';
+
+  @override
+  String get incorrectAnswer => 'Incorrect';
+
+  @override
+  String get chooseAnswerHint => 'Choisissez votre réponse, puis vérifiez';
+
+  @override
+  String get seeResults => 'Voir les résultats';
+
+  @override
+  String get nextQuestion => 'Question suivante';
+
+  @override
+  String get checkAnswer => 'Vérifier la réponse';
+
+  @override
+  String get quizSummary => 'Résumé du quiz';
+
+  @override
+  String get quizComplete => 'QUIZ TERMINÉ';
+
+  @override
+  String get quizResult => 'Résultat';
+
+  @override
+  String percentCorrect(int percent) {
+    return '($percent % de bonnes réponses)';
+  }
+
+  @override
+  String get backToHome => 'Retour à l\'accueil';
 }

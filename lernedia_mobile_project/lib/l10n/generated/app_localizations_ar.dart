@@ -476,4 +476,220 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get topicPhilosophy => 'الفلسفة';
+
+  @override
+  String get featureComingSoon => 'ستتوفر هذه الميزة قريبًا.';
+
+  @override
+  String get categoryGeneral => 'عام';
+
+  @override
+  String get welcomeGreeting => 'مرحبًا.';
+
+  @override
+  String welcomeGreetingNamed(String firstName) {
+    return 'مرحبًا، $firstName.';
+  }
+
+  @override
+  String get homeSubtitle => 'فكرة جديدة هي بداية رائعة.';
+
+  @override
+  String get discoverRandomArticle => 'اكتشف مقالًا عشوائيًا';
+
+  @override
+  String get editTopics => 'تعديل المواضيع';
+
+  @override
+  String get discoveringSomethingNew => 'جارٍ اكتشاف شيء جديد...';
+
+  @override
+  String get findingInterestingIdea => 'نبحث لك عن فكرة مثيرة للاهتمام.';
+
+  @override
+  String get noDiscoveriesThisTime => 'لا توجد اكتشافات هذه المرة!';
+
+  @override
+  String get articleLoadErrorMessage =>
+      'لم نتمكن من العثور على مقال الآن.\nلنجرّب اكتشافًا آخر!';
+
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get momentOfDiscovery => 'لحظة اكتشاف';
+
+  @override
+  String get couldNotLoadFullArticle => 'تعذّر تحميل المقال بالكامل.';
+
+  @override
+  String get couldNotUpdateBookmark => 'تعذّر تحديث الحفظ.';
+
+  @override
+  String get notEnoughContentForQuiz =>
+      'لا يوجد محتوى كافٍ في المقال لإنشاء اختبار.';
+
+  @override
+  String topicQuizTitle(String topic) {
+    return 'اختبار $topic';
+  }
+
+  @override
+  String get takeAQuiz => 'ابدأ الاختبار';
+
+  @override
+  String get preparingYourReading => 'جارٍ تجهيز القراءة...';
+
+  @override
+  String get gatheringKnowledge => 'نجمع المعرفة صفحةً تلو الأخرى.';
+
+  @override
+  String get yourLibrary => 'مكتبتك';
+
+  @override
+  String get yourLibraryHeading => 'مكتبتك.';
+
+  @override
+  String get librarySubtitle => 'جميع اكتشافاتك المحفوظة في مكان واحد.';
+
+  @override
+  String get searchSavedArticlesHint => 'ابحث في مقالاتك المحفوظة...';
+
+  @override
+  String get noArticlesFound => 'لم يتم العثور على مقالات.';
+
+  @override
+  String get categoryAll => 'الكل';
+
+  @override
+  String get categoryTechnology => 'التكنولوجيا';
+
+  @override
+  String get categorySaved => 'محفوظ';
+
+  @override
+  String get profileLoadError =>
+      'تعذر تحميل ملفك الشخصي. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get notProvided => 'غير متوفر';
+
+  @override
+  String get defaultUser => 'مستخدم';
+
+  @override
+  String yearsOld(String age) {
+    return '$age سنة';
+  }
+
+  @override
+  String get phone => 'الهاتف';
+
+  @override
+  String get aboutYouLabel => 'نبذة عنك';
+
+  @override
+  String get updateSettings => 'تحديث الإعدادات';
+
+  @override
+  String get yourProfile => 'ملفك الشخصي';
+
+  @override
+  String get goToLogin => 'الانتقال إلى تسجيل الدخول';
+
+  @override
+  String get historyEntryDeleted => 'تم حذف العنصر من السجل.';
+
+  @override
+  String get historyDeleteError => 'تعذر حذف هذا العنصر.';
+
+  @override
+  String durationSeconds(int seconds) {
+    return '$seconds ث';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours س $minutes د';
+  }
+
+  @override
+  String get readingHistoryLoadError => 'تعذر تحميل سجل القراءة الخاص بك.';
+
+  @override
+  String get noReadingHistory => 'لا يوجد سجل قراءة بعد.';
+
+  @override
+  String get articlesOpenedAppearHere => 'ستظهر المقالات التي تفتحها هنا.';
+
+  @override
+  String percentCompleted(int progress) {
+    return 'تمت قراءة $progress%';
+  }
+
+  @override
+  String get profileUpdated => 'تم تحديث الملف الشخصي بنجاح.';
+
+  @override
+  String get deleteAccountError => 'تعذر حذف حسابك.';
+
+  @override
+  String get emailCannotBeChanged => 'لا يمكن تغيير البريد الإلكتروني هنا.';
+
+  @override
+  String get savingQuizResults => 'جارٍ حفظ نتائج الاختبار...';
+
+  @override
+  String get noQuestionsAvailable => 'لا توجد أسئلة متاحة.';
+
+  @override
+  String get couldNotSaveResults => 'تعذر حفظ نتائجك.';
+
+  @override
+  String get retrySavingResults => 'إعادة محاولة الحفظ';
+
+  @override
+  String questionProgress(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String get correctAnswer => 'إجابة صحيحة';
+
+  @override
+  String get incorrectAnswer => 'إجابة خاطئة';
+
+  @override
+  String get chooseAnswerHint => 'اختر إجابتك، ثم تحقق منها';
+
+  @override
+  String get seeResults => 'عرض النتائج';
+
+  @override
+  String get nextQuestion => 'السؤال التالي';
+
+  @override
+  String get checkAnswer => 'تحقق من الإجابة';
+
+  @override
+  String get quizSummary => 'ملخص الاختبار';
+
+  @override
+  String get quizComplete => 'اكتمل الاختبار';
+
+  @override
+  String get quizResult => 'النتيجة';
+
+  @override
+  String percentCorrect(int percent) {
+    return '($percent% صحيح)';
+  }
+
+  @override
+  String get backToHome => 'العودة إلى الرئيسية';
 }

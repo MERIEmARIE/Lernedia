@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class WelcomeSection extends StatelessWidget {
   final String? firstName;
@@ -10,9 +11,10 @@ class WelcomeSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final greeting = firstName == null || firstName!.isEmpty
-        ? 'Welcome.'
-        : 'Welcome, $firstName.';
+        ? l10n.welcomeGreeting
+        : l10n.welcomeGreetingNamed(firstName!);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,7 +27,7 @@ class WelcomeSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
 
         Text(
-          'A new idea is a good place to start.',
+          l10n.homeSubtitle,
           style: AppTextStyles.body.copyWith(
             color: Colors.brown.shade400,
           ),

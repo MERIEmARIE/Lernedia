@@ -1,32 +1,54 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../../firebase_options.dart';
 import 'reminder_api_service.dart';
+
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  debugPrint('[FCM] Background message: ${message.notification?.title}');
+}
 
 class NotificationService {
   NotificationService._();
 
   static final NotificationService instance = NotificationService._();
 
-  final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
+    'lernedia_notifications',
+    'Lernedia Notifications',
+    description: 'Learning reminders and updates',
+    importance: Importance.max,
+  );
 
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
 
   final ReminderApiService _reminderApi = ReminderApiService();
 
-  Future<String>? _tokenFuture;
+  FirebaseMessaging get _messaging => FirebaseMessaging.instance;
+
+  bool get _isSupportedPlatform =>
+      !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+
+  String? _cachedToken;
+  Future<String>? _inFlightTokenFuture;
   bool _initialized = false;
 
   Future<void> initialize() async {
-    if (_initialized) return;
+    if (_initialized || !_isSupportedPlatform) return;
+
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
     const androidSettings = AndroidInitializationSettings(
       '@mipmap/ic_launcher',
     );
-
     const initializationSettings = InitializationSettings(
       android: androidSettings,
     );
@@ -38,59 +60,98 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin
         >();
 
+    await androidPlugin?.createNotificationChannel(_channel);
     await androidPlugin?.requestNotificationsPermission();
 
     await _messaging.requestPermission(alert: true, badge: true, sound: true);
 
-    _tokenFuture = _registerAndGetToken();
+    _messaging.onRegistered.listen((token) {
+      if (token.isNotEmpty) {
+        _cachedToken = token;
+        debugPrint('[FCM] Registered token/ID: $token');
+      }
+    });
+
+    unawaited(
+      _getOrRegisterToken().catchError((Object error) {
+        debugPrint('[FCM] Initial registration failed (will retry): $error');
+        return '';
+      }),
+    );
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       final notification = message.notification;
-
       if (notification == null) return;
 
-      const androidDetails = AndroidNotificationDetails(
-        'lernedia_notifications',
-        'Lernedia Notifications',
-        channelDescription: 'Learning reminders and updates',
+      final androidDetails = AndroidNotificationDetails(
+        _channel.id,
+        _channel.name,
+        channelDescription: _channel.description,
         importance: Importance.max,
         priority: Priority.high,
       );
-
-      const notificationDetails = NotificationDetails(android: androidDetails);
 
       await _localNotifications.show(
         notification.hashCode,
         notification.title ?? 'Lernedia',
         notification.body ?? '',
-        notificationDetails,
+        NotificationDetails(android: androidDetails),
+      );
+    });
+
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      debugPrint(
+        '[FCM] Notification tapped: ${message.notification?.title ?? message.data}',
       );
     });
 
     _initialized = true;
   }
 
-  Future<String> _registerAndGetToken() async {
-    final tokenFuture = _messaging.onRegistered.first.timeout(
-      const Duration(seconds: 20),
-    );
-
-    await _messaging.register();
-
-    final token = await tokenFuture;
-
-    if (token.isEmpty) {
-      throw Exception('Could not retrieve the FCM device token.');
+  Future<String> _getOrRegisterToken() async {
+    if (_cachedToken != null && _cachedToken!.isNotEmpty) {
+      return _cachedToken!;
     }
 
-    return token;
+    if (_inFlightTokenFuture != null) {
+      return _inFlightTokenFuture!;
+    }
+
+    final future = () async {
+      final tokenFuture = _messaging.onRegistered.first.timeout(
+        const Duration(seconds: 20),
+      );
+
+      await _messaging.register();
+      final token = await tokenFuture;
+
+      if (token.isEmpty) {
+        throw Exception('Could not retrieve the FCM device token.');
+      }
+
+      _cachedToken = token;
+      debugPrint('[FCM] Registered token/ID: $token');
+      return token;
+    }();
+
+    _inFlightTokenFuture = future;
+    try {
+      return await future;
+    } finally {
+      _inFlightTokenFuture = null;
+    }
   }
 
   Future<void> syncReminderSettings({
     required bool enabled,
     required String? reminderTime,
   }) async {
-    final token = await (_tokenFuture ??= _registerAndGetToken());
+    if (!_isSupportedPlatform) {
+      debugPrint('[FCM] Skipping reminder sync on unsupported platform.');
+      return;
+    }
+
+    final token = await _getOrRegisterToken();
 
     await _reminderApi.registerDevice(
       fcmToken: token,

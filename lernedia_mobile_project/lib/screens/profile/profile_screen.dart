@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../authentication/services/auth_service.dart';
 import '../authentication/login.dart';
 import 'settings_screen.dart';
@@ -50,7 +51,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   UserProfileData? _profile;
   bool _loading = true;
-  String? _error;
+  bool _hasError = false;
 
   @override
   void initState() {
@@ -62,7 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (mounted) {
       setState(() {
         _loading = true;
-        _error = null;
+        _hasError = false;
       });
     }
 
@@ -73,8 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (user == null) {
       setState(() {
         _loading = false;
-        _error =
-            'Unable to load your profile. Check your connection and try again.';
+        _hasError = true;
       });
       return;
     }
@@ -104,6 +104,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required String value,
     bool isLast = false,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.only(bottom: isLast ? 0 : AppSpacing.md),
       child: Column(
@@ -112,7 +113,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(label, style: AppTextStyles.label),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            value.isEmpty ? 'Not provided' : value,
+            value.isEmpty ? l10n.notProvided : value,
             style: AppTextStyles.body,
           ),
         ],
@@ -121,11 +122,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfile(UserProfileData profile) {
-    final displayName = profile.fullName.isEmpty ? 'User' : profile.fullName;
+    final l10n = AppLocalizations.of(context)!;
+    final displayName =
+        profile.fullName.isEmpty ? l10n.defaultUser : profile.fullName;
 
     final about = [
       if (profile.occupation.isNotEmpty) profile.occupation,
-      if (profile.age.isNotEmpty) '${profile.age} years',
+      if (profile.age.isNotEmpty) l10n.yearsOld(profile.age),
     ].join(' · ');
 
     return RefreshIndicator(
@@ -189,7 +192,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(
-            'PERSONAL INFORMATION',
+            l10n.personalInformation,
             style: AppTextStyles.label.copyWith(
               letterSpacing: 1.6,
               fontWeight: FontWeight.w600,
@@ -210,12 +213,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildInfoRow(label: 'Full name', value: profile.fullName),
-                _buildInfoRow(label: 'Email', value: profile.email),
-                _buildInfoRow(label: 'Phone', value: profile.phone),
-                _buildInfoRow(label: 'About you', value: about),
+                _buildInfoRow(label: l10n.fullName, value: profile.fullName),
+                _buildInfoRow(label: l10n.email, value: profile.email),
+                _buildInfoRow(label: l10n.phone, value: profile.phone),
+                _buildInfoRow(label: l10n.aboutYouLabel, value: about),
                 _buildInfoRow(
-                  label: 'Learning goal',
+                  label: l10n.learningGoal,
                   value: profile.learningGoal,
                   isLast: true,
                 ),
@@ -226,7 +229,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           OutlinedButton.icon(
             onPressed: _openSettings,
             icon: const Icon(Icons.settings_outlined),
-            label: const Text('Update settings'),
+            label: Text(l10n.updateSettings),
           ),
         ],
       ),
@@ -235,10 +238,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Your profile',
+          l10n.yourProfile,
           style: AppTextStyles.montserratBody.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -260,7 +264,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _error != null
+          : _hasError
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
@@ -274,14 +278,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      _error!,
+                      l10n.profileLoadError,
                       textAlign: TextAlign.center,
                       style: AppTextStyles.body,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     ElevatedButton(
                       onPressed: _loadProfile,
-                      child: const Text('Try again'),
+                      child: Text(l10n.tryAgain),
                     ),
                     TextButton(
                       onPressed: () {
@@ -291,7 +295,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           (route) => false,
                         );
                       },
-                      child: const Text('Go to login'),
+                      child: Text(l10n.goToLogin),
                     ),
                   ],
                 ),

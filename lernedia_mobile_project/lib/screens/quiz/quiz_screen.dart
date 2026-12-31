@@ -4,9 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../core/utils/topic_localizer.dart';
 import '../../cubits/quiz/quiz_cubit.dart';
 import '../../cubits/quiz/quiz_state.dart';
 import '../../data/repositories/quiz_repository.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/quiz_choice_card.dart';
 import 'quiz_result_screen.dart';
 
@@ -75,6 +77,10 @@ class _QuizView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const letters = ['A', 'B', 'C', 'D'];
+    final l10n = AppLocalizations.of(context)!;
+    final defaultTitle =
+        screenTitle ?? l10n.topicQuizTitle(localizeTopic(topic, l10n));
+    final displaySubtitle = lessonSubtitle ?? localizeTopic(topic, l10n);
 
     return BlocConsumer<QuizCubit, QuizState>(
       listener: (context, state) {
@@ -85,8 +91,8 @@ class _QuizView extends StatelessWidget {
               builder: (_) => QuizResultScreen(
                 questions: state.questions,
                 results: state.results,
-                screenTitle: screenTitle ?? '$topic Quiz',
-                lessonSubtitle: lessonSubtitle ?? topic,
+                screenTitle: defaultTitle,
+                lessonSubtitle: displaySubtitle,
                 submissionResult: state.submissionResult,
               ),
             ),
@@ -101,7 +107,7 @@ class _QuizView extends StatelessWidget {
             state.status == QuizStatus.submitting) {
           return Scaffold(
             appBar: AppBar(
-              title: Text(screenTitle ?? '$topic Quiz'),
+              title: Text(defaultTitle),
             ),
             body: Center(
               child: Column(
@@ -110,7 +116,7 @@ class _QuizView extends StatelessWidget {
                   const CircularProgressIndicator(),
                   if (state.status == QuizStatus.submitting) ...[
                     const SizedBox(height: 16),
-                    const Text('Saving your quiz results...'),
+                    Text(l10n.savingQuizResults),
                   ],
                 ],
               ),
@@ -121,7 +127,7 @@ class _QuizView extends StatelessWidget {
         if (state.status == QuizStatus.failure &&
             state.questions.isEmpty) {
           return Scaffold(
-            appBar: AppBar(title: Text(screenTitle ?? '$topic Quiz')),
+            appBar: AppBar(title: Text(defaultTitle)),
             body: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -129,13 +135,13 @@ class _QuizView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      state.errorMessage ?? 'No questions available.',
+                      state.errorMessage ?? l10n.noQuestionsAvailable,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: cubit.loadQuestions,
-                      child: const Text('Try again'),
+                      child: Text(l10n.tryAgain),
                     ),
                   ],
                 ),
@@ -146,7 +152,7 @@ class _QuizView extends StatelessWidget {
 
         if (state.status == QuizStatus.failure) {
           return Scaffold(
-            appBar: AppBar(title: Text(screenTitle ?? '$topic Quiz')),
+            appBar: AppBar(title: Text(defaultTitle)),
             body: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -156,13 +162,13 @@ class _QuizView extends StatelessWidget {
                     const Icon(Icons.cloud_off_outlined, size: 40),
                     const SizedBox(height: 16),
                     Text(
-                      state.errorMessage ?? 'Could not save your results.',
+                      state.errorMessage ?? l10n.couldNotSaveResults,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: cubit.retrySubmission,
-                      child: const Text('Retry saving results'),
+                      child: Text(l10n.retrySavingResults),
                     ),
                   ],
                 ),
@@ -172,8 +178,8 @@ class _QuizView extends StatelessWidget {
         }
 
         if (state.questions.isEmpty) {
-          return const Scaffold(
-            body: Center(child: Text('No questions available.')),
+          return Scaffold(
+            body: Center(child: Text(l10n.noQuestionsAvailable)),
           );
         }
 
@@ -185,7 +191,7 @@ class _QuizView extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              screenTitle ?? '$topic Quiz',
+              defaultTitle,
               style: AppTextStyles.body.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -201,7 +207,10 @@ class _QuizView extends StatelessWidget {
                 children: [
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'QUESTION ${state.currentIndex + 1} OF ${state.questions.length}',
+                    l10n.questionProgress(
+                      state.currentIndex + 1,
+                      state.questions.length,
+                    ),
                     style: AppTextStyles.label.copyWith(
                       letterSpacing: 1.6,
                       fontWeight: FontWeight.w600,
@@ -229,7 +238,7 @@ class _QuizView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    lessonSubtitle ?? topic,
+                    displaySubtitle,
                     style: AppTextStyles.supporting,
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -288,7 +297,9 @@ class _QuizView extends StatelessWidget {
                                       ),
                                       const SizedBox(width: AppSpacing.sm),
                                       Text(
-                                        isCorrect ? 'Correct' : 'Incorrect',
+                                        isCorrect
+                                            ? l10n.correctAnswer
+                                            : l10n.incorrectAnswer,
                                         style: AppTextStyles.body.copyWith(
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -312,7 +323,7 @@ class _QuizView extends StatelessWidget {
                   ),
                   if (!state.hasChecked) ...[
                     Text(
-                      'Choose your answer, then check',
+                      l10n.chooseAnswerHint,
                       style: AppTextStyles.label,
                     ),
                     const SizedBox(height: AppSpacing.sm),
@@ -328,9 +339,9 @@ class _QuizView extends StatelessWidget {
                       child: Text(
                         state.hasChecked
                             ? isLastQuestion
-                                ? 'See results'
-                                : 'Next question'
-                            : 'Check answer',
+                                ? l10n.seeResults
+                                : l10n.nextQuestion
+                            : l10n.checkAnswer,
                       ),
                     ),
                   ),

@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/topic_localizer.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 class LibraryTopicFilters extends StatelessWidget {
   final List<String> topics;
@@ -18,6 +20,8 @@ class LibraryTopicFilters extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SizedBox(
       height: 42,
       child: ListView.separated(
@@ -30,7 +34,7 @@ class LibraryTopicFilters extends StatelessWidget {
           final isSelected = topic == selectedTopic;
 
           return ChoiceChip(
-            label: Text(topic),
+            label: Text(localizeTopic(topic, l10n)),
             selected: isSelected,
             onSelected: (_) => onSelected(topic),
             selectedColor: AppColors.action,
